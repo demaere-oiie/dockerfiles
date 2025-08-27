@@ -1,0 +1,15 @@
+FROM ubuntu
+RUN apt-get update
+RUN apt-get install -y lua5.3 luarocks make
+WORKDIR /
+RUN wget https://www.lua.org/ftp/lua-5.3.6.tar.gz
+RUN tar xvfz lua-5.3.6.tar.gz 
+WORKDIR /lua-5.3.6
+RUN make linux && make install
+RUN luarocks --lua-version=5.3 install lpeg
+RUN luarocks --lua-version=5.3 install luafilesystem
+RUN wget https://nomsu.org/releases/nomsu.zip
+RUN mkdir nomsu
+WORKDIR /nomsu
+RUN unzip ../lua-5.3.6/nomsu.zip
+RUN make test && make install
