@@ -1,0 +1,11 @@
+FROM ubuntu
+RUN apt-get update
+RUN apt-get install -y git wget
+WORKDIR /
+RUN wget https://download.oracle.com/java/24/latest/jdk-24_linux-aarch64_bin.tar.gz
+RUN tar xvfz jdk-24_linux-aarch64_bin.tar.gz
+RUN git clone https://github.com/Rhovas/Interpreter
+WORKDIR /Interpreter
+ENV PATH=$PATH:/jdk-24.0.2/bin
+RUN chmod +x gradlew
+RUN ./gradlew shadowJvmJar
