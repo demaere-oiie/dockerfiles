@@ -1,0 +1,21 @@
+FROM ubuntu
+RUN apt-get update
+RUN apt-get install -y bzip2 clang git make wget
+WORKDIR /
+RUN wget https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tgz
+RUN wget https://downloads.python.org/pypy/pypy2.7-v7.3.20-src.tar.bz2
+RUN tar xvf Python-2.7.18.tgz
+RUN bzip2 -d pypy2.7-v7.3.20-src.tar.bz2
+RUN tar xvf pypy2.7-v7.3.20-src.tar
+RUN wget https://downloads.python.org/pypy/pypy2.7-v7.3.20-aarch64.tar.bz2
+RUN bzip2 -d pypy2.7-v7.3.20-aarch64.tar.bz2
+RUN tar xvf pypy2.7-v7.3.20-aarch64.tar
+RUN git clone https://github.com/demaere-oiie/beltabol.git
+WORKDIR /Python-2.7.18
+RUN ./configure --enable-optimizations
+RUN make && make install
+WORKDIR /beltabol
+ENV PATH=/pypy2.7-v7.3.20-aarch64/bin:/pypy2.7-v7.3.20-src/rpython/bin:$PATH
+RUN python -m ensurepip
+RUN pip install rply
+RUN CC=cc make
