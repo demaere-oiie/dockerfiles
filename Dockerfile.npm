@@ -1,0 +1,10 @@
+FROM ubuntu
+RUN apt update
+RUN yes | unminimize
+RUN DEBIAN_FRONTEND=noninteractive apt install -y wget xz-utils
+RUN apt-get update
+RUN DEBIAN_FRONTEND=noninteractive apt install -y git
+WORKDIR /
+RUN wget https://nodejs.org/dist/v22.19.0/node-v22.19.0-linux-x64.tar.xz
+RUN tar xvf node-v22.19.0-linux-x64.tar.xz
+ENV PATH="$PATH:/node-v22.19.0-linux-x64/bin"
